@@ -1,0 +1,109 @@
+{
+  "name": "md-section-counter",
+  "displayName": "Markdown Section Counter",
+  "description": "Count characters of each markdown section.",
+  "version": "0.0.1",
+  "publisher": "toratako",
+  "license": "CC0-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:toratako/vscode-markdown-section-counter.git"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Markdown Section Counter",
+      "properties": {
+        "markdownSectionCounter.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Markdown Section Counter"
+        },
+        "markdownSectionCounter.countType": {
+          "type": "string",
+          "enum": [
+            "characters",
+            "charactersNoSpaces",
+            "words"
+          ],
+          "default": "characters",
+          "description": "Count Type",
+          "enumDescriptions": [
+            "Count all characters",
+            "Count characters excluding spaces",
+            "Count words"
+          ]
+        },
+        "markdownSectionCounter.includeEmptyLines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include empty lines in character count"
+        },
+        "markdownSectionCounter.displayFormat": {
+          "type": "string",
+          "default": " ({count})",
+          "description": "Display format, use {count} as a placeholder for the count value, {countWithChildren} for the count including child sections"
+        },
+        "markdownSectionCounter.color": {
+          "type": "string",
+          "default": "#888888",
+          "description": "Display color in HEX format"
+        },
+        "markdownSectionCounter.fontStyle": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "italic",
+            "bold"
+          ],
+          "default": "italic",
+          "description": "Font style for display"
+        },
+        "markdownSectionCounter.targetLevels": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "default": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "Target heading levels to display counts for"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.105.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.3"
+  }
+}

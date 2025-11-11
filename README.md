@@ -2,7 +2,7 @@
 
 Visual Studio Code Extension counts characters of each Markdown section.
 
-![screenshot](/assets/screenshot.png)
+![screenshot](https://raw.githubusercontent.com/toratako/vscode-markdown-section-counter/refs/heads/main/assets/screenshot.png)
 
 ## Build
 

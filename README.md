@@ -1,6 +1,6 @@
 # Markdown Section Counter
 
-Visual Studio Code Extension counts characters of each Markdown section.
+A Visual Studio Code extension that counts the characters in each Markdown section.
 
 ![screenshot](https://raw.githubusercontent.com/toratako/vscode-markdown-section-counter/refs/heads/main/assets/screenshot.png)
 
